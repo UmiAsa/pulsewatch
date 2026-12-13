@@ -1,88 +1,80 @@
 \# Pulsewatch
 
+
+
 Фоновый мониторинг сайта и каналов на Python с уведомлениями Telegram, встроенными кнопками и антиспам
 
-\# Pulsewatch
+
+
+\* DESCRIPTION.
+
+This is a Python background monitor that checks HTTP and TCP targets and sends status notifications to Telegram with inline buttons, anti-spam suppression, local timestamps, and browser headers.
 
 
 
-\* ОПИСАНИЕ.
+Supported target types and features:
 
-Это фоновой монитор на Python, который проверяет HTTP- и TCP-цели и отправляет уведомления о статусе в Telegram с помощью встроенных кнопок, антиспам-подавления, локальных временных меток и заголовков браузера.
+\- `http` — HTTP/HTTPS checks with expected status code validation, redirect following, and optional substring matching (`contains`).
 
+\- `tcp` — socket reachability check by `host` and `port`.
 
+\- Browser headers (`User-Agent`, `Accept`, `Accept-Language`) and environment proxy support (`trust\_env=True` via `httpx`).
 
-Поддерживаемые типы и функции целевых целей:
+\- Telegram alerts with inline URL buttons, state persistence, and duplicate failure suppression.
 
-\- `http' — HTTP/HTTPS проверяет ожидаемую валидацию статусного кода, перенаправление и необязательное сопоставление подстрок ('contains').
-
-\- `tcp' — проверка доступности сокета по 'host' и 'port'.
-
-\- Заголовки браузера («User-Agent», «Accept», «Accept-Language») и поддержка прокси среды («trust\_env=True» через «httpx»).
-
-\- Оповещения Telegram с встроенными кнопками URL, сохранением состояния и предотвращением дублирования сбоев.
-
-\- Локальные временные метки в журналах/оповещениях и безголовое фоновое выполнение на Windows через 'pythonw.exe'.
+\- Local timestamps in logs/alerts and headless background execution on Windows via `pythonw.exe`.
 
 
 
-\* УСТАНОВКА.
+\* INSTALLATION.
 
-1\. Клонируйте репозиторий и войдите в каталог проектов:
+1\. Clone the repository and enter the project directory:
 
-|
+git clone https://github.com/UmiAsa/Pulsewatch.git
 
-&#x20;  ```Powershell
+cd Pulsewatch
 
-&#x20;git клон \[https://github.com/UmiAsa/Pulsewatch.git](https://github.com/UmiAsa/Pulsewatch.git)
 
-&#x20;CD Pulsewatch
 
-|
-
-\* Создание виртуальной среды и установка зависимостей: в PowerShell
-
-|
+2\. Create a virtual environment and install dependencies:
 
 python -m venv .venv
 
 .\\.venv\\Scripts\\Activate.ps1
 
-установка PIP HTTPX
+pip install httpx
 
-|
 
-\* Скопируйте пример конфигурации и шаблона окружения: в PowerShell
 
-|
+3\. Copy the example config and environment template:
 
-Copy-item .env.example .env
+Copy-Item .env.пример .env
 
 Copy-Item config.example.toml config.toml
 
-|
 
-Заполните учетные данные Telegram в .env и настройте target, interval\_seconds и timeout\_seconds в config.toml.
 
-&#x20;\*УЗА.
+4\. Fill in Telegram credentials in `.env` and configure targets, `interval\_seconds`, and `timeout\_seconds` in `config.toml`.
 
-&#x20;Запустите один цикл проверки в консоли: в PowerShell
 
-|
+
+\* USAGE.
+
+Run a single check cycle in the console:
 
 .\\.venv\\Scripts\\python.exe -m Pulsewatch.runner --once
 
-|
 
-Непрерывный запуск в фоновом режиме Windows без окна консоли: в PowerShell
 
-|
+Run continuously in the background on Windows without a console window:
 
-Start-Process -WorkingDirectory "D:\\pulsewatch" -FilePath "D:\\pulsewatch\\.venv\\Scripts\\pythonw.exe" -ArgumentList "-m Pulsewatch.runner --log logs\\pulsewatch.log"
+Start-Process -WorkingDirectory "C:\\pulsewatch" -FilePath "C:\\pulsewatch\\.venv\\Scripts\\pythonw.exe" -ArgumentList "-m Pulsewatch.runner --log logs\\pulsewatch.log"
 
-&#x20;\*ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ.
 
-&#x20;\*Планировщик задач (taskschd.msc): Может запускаться автоматически при входе или запуске, указав действие на .venv\\Scripts\\pythonw.exe с помощью -m Pulsewatch.runner --log logs\\pulsewatch.log и рабочего каталога D:\\pulsewatch.
 
-&#x20;\*Игнорированные артефакты во время выполнения (.gitignore): .env, .venv/, logs/, и data/ исключены из контроля версий, поэтому секреты, журналы и локальное состояние не фиксируются.
+\* ADDITIONAL FEATURES.
+
+\- \*\*Task Scheduler (`taskschd.msc`):\*\* Can be run automatically at logon or startup by pointing an action to `.venv\\Scripts\\pythonw.exe` with `-m Pulsewatch.runner --log logs\\pulsewatch.log` and working directory `C:\\pulsewatch`.
+
+\- \*\*Ignored runtime artifacts (`.gitignore`):\*\* `.env`, `.venv/`, `logs/`, and `data/` are excluded from version control so secrets, logs, and local state are not committed.
 
