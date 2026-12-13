@@ -25,6 +25,8 @@ chat_id = "${TELEGRAM_CHAT_ID}"
 enabled = false
 webhook_url = "${DISCORD_WEBHOOK_URL}"
 
+# В таргеты добавляете свою ссылку на любую площадку
+
 # [[targets]]
 # name = "example-site"
 # type = "http"
@@ -37,21 +39,3 @@ webhook_url = "${DISCORD_WEBHOOK_URL}"
 # type = "tcp"
 # host = "127.0.0.1"
 # port = 8080
-
-[[targets]]
-name = "Sun-City (Форум)"
-type = "http"
-url = "https://forum.arizona-rp.com/forums/1998/"
-expected_status = 200
-
-[[targets]]
-name = "Arizona RP Hot (TG)"
-type = "http"
-url = "https://t.me/arizonarphot"
-expected_status = 200
-
-[[targets]]
-name = "Gilbert (Форум)"
-type = "http"
-url = "https://forum.arizona-rp.com/forums/1636/"
-expected_status = 200
