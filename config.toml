@@ -1,0 +1,57 @@
+[monitor]
+interval_seconds = 30
+timeout_seconds = 5
+state_file = "data/state.json"
+
+[logging]
+dir = "logs"
+level = "INFO"
+max_bytes = 2097152 # 2 МБ
+backup_count = 5
+
+[alerts]
+# Сколько подряд неудачных проверок нужно для алерта
+failure_threshold = 2
+# Минимальный интервал между повторными алертами по одной цели (сек)
+cooldown_seconds = 300
+notify_on_recovery = true
+
+[alerts.telegram]
+enabled = false
+bot_token = "${TELEGRAM_BOT_TOKEN}"
+chat_id = "${TELEGRAM_CHAT_ID}"
+
+[alerts.discord]
+enabled = false
+webhook_url = "${DISCORD_WEBHOOK_URL}"
+
+# [[targets]]
+# name = "example-site"
+# type = "http"
+# url = "https://example.org"
+# expected_status = 200
+# contains = "Example Domain"
+#
+# [[targets]]
+# name = "local-port-check"
+# type = "tcp"
+# host = "127.0.0.1"
+# port = 8080
+
+[[targets]]
+name = "Sun-City (Форум)"
+type = "http"
+url = "https://forum.arizona-rp.com/forums/1998/"
+expected_status = 200
+
+[[targets]]
+name = "Arizona RP Hot (TG)"
+type = "http"
+url = "https://t.me/arizonarphot"
+expected_status = 200
+
+[[targets]]
+name = "Gilbert (Форум)"
+type = "http"
+url = "https://forum.arizona-rp.com/forums/1636/"
+expected_status = 200
